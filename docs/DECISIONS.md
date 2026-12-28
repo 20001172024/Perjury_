@@ -31,3 +31,14 @@ One line each, newest at the bottom of its section. "Hit" marks a real problem m
 - Baselines are scored once, on the final evidence of a run nobody interfered with. Perjury is scored live and charged for every conviction it ever makes, so the comparison leans in the baselines' favour.
 - Intervals resample whole runs, since devices in one run are not independent. When every run agrees, an exact interval is used instead.
 - Hit: the fallback marked framed devices as unusual, because it believed the accusers' invented records. It now reads only a device's own reports.
+- Blaming the most contradicted device names one device by definition, so its detection rate falls as attackers are added. Kept because it is the obvious simple method.
+- The README results table is written by `eval/report.py`, and a test fails if it drifts from the benchmark output.
+
+## Interface
+- The look is a court transcript: numbered-paper margin rule and typewriter face for the record only, plain sans serif for everything else. Light background, because projectors wash out dark ones.
+- The map is laid out once and then stays still, so movement always means something happened.
+- The server withholds the judge's choice until the verdict is in. The browser never receives it, so there is nothing to find in developer tools. A test checks this for every attack.
+- A round ends 60 simulated seconds after the court falls quiet with a conviction, or after 10 simulated minutes.
+- Hit: the decoy panel first said "0 real devices reached" as fixed text. It is now measured by the simulator.
+- Hit: the network drawing stretched its own container and pushed the reveal button under the court record. Drawings are now positioned so they cannot affect layout.
+- `web/dist` is committed, so the demo laptop needs neither Node nor internet.
