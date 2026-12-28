@@ -181,6 +181,7 @@ class Session:
         return {
             **self._device(device),
             "reason": history.reason,
+            "window": court.config.window,
             "testimony": testimony,
             "tests": [
                 {"kind": r.kind, "peer": r.peer, "port": r.port, "trials": r.trials,

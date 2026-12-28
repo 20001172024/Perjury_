@@ -1,0 +1,20 @@
+import { useEffect, useRef, type ReactNode } from "react";
+
+/** Native dialog: gives us focus trapping and the Escape key for free. */
+export function Dialog({ title, onClose, wide, children }:
+  { title: string; onClose: () => void; wide?: boolean; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    ref.current?.showModal();
+  }, []);
+  return (
+    <dialog ref={ref} className={wide ? "wide" : ""} aria-label={title}
+      onCancel={(e) => { e.preventDefault(); onClose(); }}>
+      <header>
+        <h2>{title}</h2>
+        <button className="quiet-button" onClick={onClose}>Close</button>
+      </header>
+      {children}
+    </dialog>
+  );
+}

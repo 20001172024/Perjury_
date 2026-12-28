@@ -23,7 +23,7 @@ def test_silence_forgives_a_stray_record_but_not_invention():
 
 
 def test_more_charges_demand_stronger_proof():
-    borderline = CONFIG.bait_trials - 5
+    borderline = 12 - 5
     assert result(BAIT, 12, borderline).p_value == result(BAIT, 12, borderline, 4).p_value
     assert result(SILENCE, 20, 4, charges=1).failed
     assert not result(SILENCE, 20, 4, charges=4).failed

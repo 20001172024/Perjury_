@@ -8,7 +8,7 @@ class EngineConfig:
     # Evidence
     loss: float = 0.01  # our *estimate* of log loss; never read from the simulator
     match_tolerance: float = 1.5  # seconds two ends' clocks may disagree
-    window: float = 200.0  # seconds of history used to judge a link
+    window: float = 100.0  # seconds of history used to judge a link
     contradiction_fdr: float = 0.01  # Benjamini-Hochberg level across links
 
     # Verdict
@@ -19,7 +19,7 @@ class EngineConfig:
     patience: float = 20.0  # let the graph take shape before testing anyone
     max_tests_at_once: int = 6  # tests disturb the network, so limit them
     max_charges: int = 4  # links tested per suspect, strongest first
-    bait_trials: int = 12
+    bait_trials: int = 24
     silence_trials: int = 20
     test_alpha: float = 0.001  # chance of an honest device failing one interrogation
     # A wrong quarantine costs more than a slow one, so tests assume log loss may

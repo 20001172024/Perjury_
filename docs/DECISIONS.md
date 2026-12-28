@@ -24,3 +24,9 @@ One line each, newest at the bottom of its section. "Hit" marks a real problem m
 - The controller removes its own baits from ordinary evidence, since it knows it sent them.
 - Hit: colluding partners first hid only their own port, so they exposed each other whenever their ports differed. This made collusion look detectable. Fixed so partners cover for each other fully.
 - Hit: the first tuning run scored close to 100% everywhere, which meant our attackers were too clumsy to teach us anything. Added `lie_share`, an attacker who lies about only part of its attack traffic, to find where detection breaks.
+
+## Evaluation
+- Tuned on seeds 1000 to 1039 only (`eval/results/tuning.csv`). Chose false-alarm level 1%, window 100 s, patience 20 s, 24 baits. The best few settings are within noise of each other; this one ran the fewest tests under heavy log loss and convicted careful attackers faster than 12 baits did.
+- Development runs with 200 s windows needed about twice as many tests at 3% loss, because one unlucky burst of lost logs stays in view for longer.
+- Baselines are scored once, on the final evidence of a run nobody interfered with. Perjury is scored live and charged for every conviction it ever makes, so the comparison leans in the baselines' favour.
+- Intervals resample whole runs, since devices in one run are not independent. When every run agrees, an exact interval is used instead.
