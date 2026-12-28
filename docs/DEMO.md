@@ -6,7 +6,7 @@ and will be the same every time.
 ## Before you go on
 
 1. `python run.py`, open http://localhost:8000 in a browser at 1280x720, full screen.
-2. Check seed is 7 and lost logs is 1%, then press Reset. Set speed to 4x.
+2. Check seed is 7 and lost logs is 1%, then press Reset. Set speed to 1x.
 3. In a second terminal, have this ready but not run: `python cli.py frame --device Laptop-7`
 4. Turn Wi-Fi off. It proves the point and removes a risk.
 
@@ -46,14 +46,15 @@ logs is not caught, and one who recognises our tests can pass them. We show both
 
 **2:50 Close.** "Your turn: pick any device and any attack."
 
-At 4x the round reaches its verdict in under 20 seconds. If you are still talking, press Pause.
-If you want more room, use 2x.
+At 1x, counting from the moment you seal the choice: prime suspect after 3 seconds, exonerated
+after 33, guilty after 63, and the reveal button at about 75. If you fall behind, press Pause. If
+you are ahead, switch to 2x.
 
 ## If a judge plays
 
 - Hide on any device is the quickest round.
 - Quiet and Collude are the ones Perjury loses. Say so before the reveal. A round it cannot
-  win ends by itself after 10 simulated minutes, which is 30 seconds at 4x or 15 at 8x.
+  win ends by itself after 10 simulated minutes, which is 2 minutes at 1x or 15 seconds at 8x. Switch to 8x for these.
 - No attack should end with nobody convicted.
 
 ## If something breaks
