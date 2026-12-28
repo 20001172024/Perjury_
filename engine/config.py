@@ -21,7 +21,7 @@ class EngineConfig:
     max_charges: int = 4  # links tested per suspect, strongest first
     bait_trials: int = 24
     silence_trials: int = 20
-    test_alpha: float = 0.001  # chance of an honest device failing one interrogation
+    test_alpha: float = 0.001  # chance of an honest device failing one test stage
     # A wrong quarantine costs more than a slow one, so tests assume log loss may
     # be worse than our estimate.
     pessimistic_loss: float = 0.05
