@@ -34,7 +34,11 @@ def _take_one(counts: Counter, key: tuple) -> None:
 
 
 class Fallback:
-    """Watches who each device starts connections to, as told by either end."""
+    """Watches who each device says it connects to.
+
+    Only a device's own reports count. Quiet attackers log honestly, so that is
+    enough to see them, and nobody can make a neighbour look odd by inventing traffic.
+    """
 
     def __init__(self, segments: dict[str, str], config: EngineConfig):
         self.segments = segments
@@ -48,7 +52,9 @@ class Fallback:
 
     def ingest(self, records: list[Record], now: float) -> None:
         for r in records:
-            starter, target = (r.reporter, r.peer) if r.direction == OUT else (r.peer, r.reporter)
+            if r.direction != OUT:
+                continue
+            starter, target = r.reporter, r.peer
             self._recent.append((r.time, starter, target, r.port))
             self._peer_count[starter, target] += 1
             self._port_count[starter, r.port] += 1

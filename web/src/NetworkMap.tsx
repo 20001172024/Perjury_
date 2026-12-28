@@ -22,8 +22,8 @@ export function NetworkMap({ state, selected, onSelect }: Props) {
     <div className="map" ref={ref}>
       {places && (
         <svg width={width} height={height} role="group" aria-label="Network map">
-          <SegmentNames devices={state.devices} places={places} />
           <Links state={state} places={places} />
+          <SegmentNames devices={state.devices} places={places} />
           {state.devices.map((d) => (
             <DeviceNode key={d.id} device={d} at={places.get(d.id)!}
               selected={d.id === selected} onSelect={onSelect} />
@@ -85,7 +85,7 @@ function Line({ from, to, className, title }:
 function DeviceNode({ device, at, selected, onSelect }:
   { device: Device; at: Point; selected: boolean; onSelect: (id: string) => void }) {
   const look = lookOf(device);
-  const loud = look !== "quiet" && look !== "cleared";
+  const loud = look !== "quiet" && look !== "cleared"; // only label what needs attention
   const words = LABEL[look] + (device.suspicious ? ", unusual behaviour" : "");
   return (
     <g className={`device look-${look} ${selected ? "selected" : ""}`}
@@ -103,7 +103,7 @@ function DeviceNode({ device, at, selected, onSelect }:
       {device.testing && <circle className="test-ring" r="20" />}
       <circle className="body" r="16" />
       <DeviceGlyph id={device.id} />
-      {look !== "quiet" && <g transform="translate(13 -13)"><Mark look={look} /></g>}
+      {loud && <g transform="translate(13 -13)"><Mark look={look} /></g>}
       <text className="name" y="30">{device.id}</text>
       {loud && <text className="verdict" y="44">{LABEL[look]}</text>}
     </g>

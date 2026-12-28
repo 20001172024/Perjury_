@@ -30,3 +30,4 @@ One line each, newest at the bottom of its section. "Hit" marks a real problem m
 - Development runs with 200 s windows needed about twice as many tests at 3% loss, because one unlucky burst of lost logs stays in view for longer.
 - Baselines are scored once, on the final evidence of a run nobody interfered with. Perjury is scored live and charged for every conviction it ever makes, so the comparison leans in the baselines' favour.
 - Intervals resample whole runs, since devices in one run are not independent. When every run agrees, an exact interval is used instead.
+- Hit: the fallback marked framed devices as unusual, because it believed the accusers' invented records. It now reads only a device's own reports.
