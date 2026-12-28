@@ -1,0 +1,24 @@
+# Decisions
+
+One line each, newest at the bottom of its section. "Hit" marks a real problem met while building.
+
+## Engine
+- The engine exchanges plain messages with the outside (records, test replies, orders) and holds no reference to the network, so it cannot peek even by accident.
+- `api/trial.py` is the only file that joins simulator and engine; the UI, command line and benchmark all use it, so the demo is the thing that was measured.
+- Records wait two match tolerances before being called unmatched, because the other end's clock may be slow.
+- Loss estimate is fixed at 1% by default. Interrogation assumes 5%, since a wrong quarantine costs more than a slow one.
+- A device must stay suspected for 20 simulated seconds before testing. Hit: without this, the first two ends of a frame-up were tested before the graph had formed.
+- Tests run per disputed link (up to 4), and the allowed error is divided between them. Pooling would let one hidden link be diluted by three honest ones.
+- Two exonerated devices that contradict each other are reported as a deadlock for a person. Nobody is convicted.
+- A component with too many minimum covers is "unresolved", but its devices may still be tested, because a test is harmless and a guess is not.
+- A device released by a person is treated as exonerated for 400 simulated seconds, or it would be re-arrested on the same evidence.
+
+## Simulator
+- One tick is 5 simulated seconds. Attacks start after 40 ticks of honest traffic.
+- The set of compromised devices is fixed for a run. Spreading means attacking new peers, not infecting them, so the score has one clear truth.
+- Every compromised device attacks and spreads. Hide, invent and collude only describe what it does to its logs; quiet means none of them.
+- The hiding rule matches peer and port in either direction. A bait can therefore arrive *at* the suspect. An attacker that hid only outgoing records would need a different bait.
+- `probe_awareness` is drawn once per link tested, not per bait: an attacker that spots a test behaves for all of it. Drawing per bait would flatter our results.
+- Inventors in the same group all accuse one victim, which is the hardest case for the graph.
+- Honest devices also make occasional one-off connections, so "new peer" alone does not prove anything.
+- The controller removes its own baits from ordinary evidence, since it knows it sent them.
