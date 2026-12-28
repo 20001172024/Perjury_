@@ -1,0 +1,48 @@
+{
+  "command": "python -m eval.benchmark --runs 200",
+  "seeds": [
+    5000,
+    5199
+  ],
+  "runs_per_setting": 200,
+  "cases": 8200,
+  "slowest_verdict_ms": 42.467,
+  "wall_seconds": 606,
+  "code_commit": "dde1d98d0ce23178313e4490fcff22c18f304b29",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "engine_config": {
+    "loss": 0.01,
+    "match_tolerance": 1.5,
+    "window": 100.0,
+    "contradiction_fdr": 0.01,
+    "cover_cap": 200,
+    "search_budget": 50000,
+    "patience": 20.0,
+    "max_tests_at_once": 6,
+    "max_charges": 4,
+    "bait_trials": 24,
+    "silence_trials": 20,
+    "test_alpha": 0.001,
+    "pessimistic_loss": 0.05,
+    "stray_rate": 0.02,
+    "exoneration": 400.0,
+    "learning_period": 150.0,
+    "outlier_score": 3.5
+  },
+  "sim_config": {
+    "seed": 7,
+    "loss": 0.01,
+    "tick_seconds": 5.0,
+    "clock_offset": 0.4,
+    "clock_jitter": 0.05,
+    "errand_rate": 0.15,
+    "attack_rate": 0.7,
+    "invent_rate": 0.9,
+    "spread_every": 12,
+    "max_targets": 6,
+    "lie_share": 1.0,
+    "probe_awareness": 0.0
+  }
+}
