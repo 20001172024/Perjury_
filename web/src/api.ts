@@ -25,6 +25,7 @@ export interface DecoyCell {
   since: number;
   steps: number;
   protected: string[];
+  leaked: number;
   copies: { id: string; hits: number }[];
 }
 export interface Round {

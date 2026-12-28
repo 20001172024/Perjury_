@@ -36,13 +36,14 @@ export function DecoyView({ cells, clock }: { cells: DecoyCell[]; clock: number 
           </div>
           <div>
             <dt>What really happened</dt>
-            <dd>0 real devices reached since {clockText(cell.since)}</dd>
+            <dd>{cell.leaked} real {cell.leaked === 1 ? "device" : "devices"} reached since {clockText(cell.since)}</dd>
           </div>
         </dl>
       )}
       <footer>
-        <span>{cell.steps} attack steps absorbed. {cell.protected.length} more real{" "}
-          {cell.protected.length === 1 ? "device" : "devices"} protected.</span>
+        <span>{cell.steps} attack steps absorbed.
+          {cell.protected.length > 0 && ` Would also have hit ${cell.protected.length} more real ${
+            cell.protected.length === 1 ? "device" : "devices"}.`}</span>
         <button onClick={() => send(`release/${cell.device}`)}>Release {cell.device}</button>
       </footer>
     </section>

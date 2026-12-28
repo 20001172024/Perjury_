@@ -66,7 +66,7 @@ function ResultTable({ title, note, rows, percent, scale }:
             {Object.keys(METHODS).flatMap((m) => {
               const row = cell(value, m);
               return [
-                <td key={m + "c"}>{row ? `${(Number(row.recall) * 100).toFixed(0)}%` : ""}</td>,
+                <td key={m + "c"}>{row ? `${(Number(row.recall) * 100).toFixed(1)}%` : ""}</td>,
                 <td key={m + "f"}>{row ? Number(row.false_per_run).toFixed(2) : ""}</td>,
               ];
             })}

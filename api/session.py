@@ -125,6 +125,8 @@ class Session:
             "since": cell.since_tick * self.settings.tick_seconds,
             "steps": cell.steps_absorbed,
             "protected": cell.protected,
+            # Measured, not assumed: real devices it touched after being moved.
+            "leaked": len(self.trial.network.real_hits.get(cell.device, set()) - cell.already_hit),
             "copies": [{"id": d, "hits": hits} for d, hits in cell.copies.items()],
         }
 

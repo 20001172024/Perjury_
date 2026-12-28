@@ -77,6 +77,9 @@ export function Reveal({ round, onClose }: { round: Round; onClose: () => void }
             <strong>{caught.length + wronged.length ? `Guilty: ${names([...caught, ...wronged])}`
               : "Nobody convicted"}</strong>
             {missed.length > 0 && <span>Missed: {names(missed)}.</span>}
+            {framed.length > 0 && !framed.some((d) => wronged.includes(d)) && (
+              <span>Not fooled into convicting {names(framed)}.</span>
+            )}
             {wronged.length > 0 && <span>Wrongly convicted: {names(wronged)}.</span>}
             {missed.some((d) => suspicious.includes(d)) && (
               <span>It did mark {names(missed.filter((d) => suspicious.includes(d)))} as unusual,
