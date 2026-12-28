@@ -111,6 +111,7 @@ class Evidence:
         self.config = config
         self._waiting: dict[tuple[str, str, int], tuple[list, list]] = {}
         self._history: dict[tuple[str, str], deque[Outcome]] = defaultdict(deque)
+        self._mismatches: Counter = Counter()  # running count per pair within the window
         self._excluded: set[str] = set()
 
     def ingest(self, records: list[Record], now: float) -> None:
@@ -137,6 +138,7 @@ class Evidence:
             history.extend(Outcome(r.time, port, r.size, None) for r in matched)
             history.extend(Outcome(r.time, port, r.size, receiver) for r in lonely_s)
             history.extend(Outcome(r.time, port, r.size, starter) for r in lonely_r)
+            self._mismatches[pair_of(starter, receiver)] += len(lonely_s) + len(lonely_r)
             if wait_s or wait_r:
                 self._waiting[key] = (wait_s, wait_r)
             else:
@@ -147,14 +149,16 @@ class Evidence:
         for pair in list(self._history):
             history = self._history[pair]
             while history and history[0].time < cutoff:
-                history.popleft()
+                self._mismatches[pair] -= history.popleft().silent is not None
             if not history:
                 del self._history[pair]
+                del self._mismatches[pair]
 
     def forget_device(self, device: str) -> None:
         """Drop testimony by and about a device, so old lies are not judged twice."""
         for pair in [p for p in self._history if device in p]:
             del self._history[pair]
+            del self._mismatches[pair]
         for key in [k for k in self._waiting if device in k[:2]]:
             del self._waiting[key]
 
@@ -167,6 +171,9 @@ class Evidence:
 
     def outcomes(self, pair: tuple[str, str]) -> list[Outcome]:
         return list(self._history.get(pair, ()))
+
+    def pairs(self) -> list[tuple[str, str]]:
+        return sorted(self._history)
 
     def pairs_with(self, device: str) -> list[tuple[str, str]]:
         return sorted(pair for pair in self._history if device in pair)
@@ -186,8 +193,8 @@ class Evidence:
         """Used only by the naive baseline in the evaluation."""
         return {
             device
-            for pair, history in self._history.items()
-            if any(o.silent for o in history)
+            for pair, missing in self._mismatches.items()
+            if missing
             for device in pair
         }
 
@@ -197,7 +204,7 @@ class Evidence:
         if not pairs:
             return []
         totals = np.array([len(self._history[p]) for p in pairs])
-        missing = np.array([sum(o.silent is not None for o in self._history[p]) for p in pairs])
+        missing = np.array([self._mismatches[p] for p in pairs])
         # One-sided test: P(at least this many mismatches | honest network).
         p_values = binom.sf(missing - 1, totals, expected_mismatch_rate(self.config.loss))
         flagged = benjamini_hochberg(p_values, self.config.contradiction_fdr) & (missing > 0)

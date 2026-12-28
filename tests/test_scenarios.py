@@ -36,8 +36,9 @@ def test_honest_network_convicts_nobody():
 
 def test_known_limit_quiet_and_colluding_attackers_are_never_convicted():
     for scenario in ("quiet", "collude"):
-        trial, hacked = play(scenario)
-        assert not trial.court.guilty
+        for seed in range(5):
+            trial, hacked = play(scenario, seed=seed)
+            assert not trial.court.guilty
 
 
 def test_attacker_who_recognises_every_test_escapes_but_nobody_else_is_blamed():

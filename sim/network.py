@@ -22,7 +22,7 @@ class Network:
         offsets = self.rng.uniform(-config.clock_offset, config.clock_offset, len(self.devices))
         self._clock = dict(zip(self.devices, offsets.tolist()))
         # Tests get their own random stream so that testing never changes the traffic.
-        self.probes = ProbeRunner(config.loss, config.probe_awareness,
+        self.probes = ProbeRunner(config.loss, config.probe_awareness, config.lie_share,
                                   np.random.default_rng([config.seed, 1]))
         self.attackers: dict[str, Attacker] = {}
         self.decoy = Decoy()
@@ -103,6 +103,7 @@ class Network:
         times = (start + self.rng.uniform(0, self.config.tick_seconds, count)).tolist()
         sizes = (size * self.rng.uniform(0.7, 1.3, count)).astype(int).tolist()
         lost = (self.rng.random((count, 2)) < self.config.loss).tolist()
+        covered = (self.rng.random((count, 2)) < self.config.lie_share).tolist()
         jitter = self.rng.normal(0, self.config.clock_jitter, (count, 2)).tolist()
         if source in self.decoy.cells or target in self.decoy.cells:
             return  # a guilty device can no longer reach, or be reached by, real devices
@@ -111,13 +112,12 @@ class Network:
         self.traffic[pair_of(source, target)] += count
         for reporter, peer, direction, end in ((source, target, OUT, 0), (target, source, IN, 1)):
             attacker = self.attackers.get(reporter)
-            if attacker and attacker.hides(peer, port):
-                continue
+            hiding = attacker is not None and attacker.hides(peer, port)
             offset = self._clock[reporter]
             records.extend(
                 Record(reporter, peer, direction, port, sizes[i],
                        times[i] + offset + jitter[i][end])
-                for i in range(count) if not lost[i][end]
+                for i in range(count) if not lost[i][end] and not (hiding and covered[i][end])
             )
 
     def _attack(self, attacker: Attacker, records: list[Record], blocked: set) -> None:
@@ -141,7 +141,7 @@ class Network:
     def _invent(self, attacker: Attacker, victim: str, records: list[Record],
                 quarantined: bool) -> None:
         """Claim the victim connected to us when it did not."""
-        count = int(self.rng.poisson(self.config.invent_rate))
+        count = int(self.rng.poisson(self.config.invent_rate * self.config.lie_share))
         times = self.rng.uniform(0, self.config.tick_seconds, count).tolist()
         if quarantined or not inventions_allowed(attacker, victim, self.probes):
             return

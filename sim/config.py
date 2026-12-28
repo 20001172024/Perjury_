@@ -15,4 +15,5 @@ class SimConfig:
     invent_rate: float = 0.9  # invented connections per tick for each victim
     spread_every: int = 12  # ticks between new targets
     max_targets: int = 6
+    lie_share: float = 1.0  # how much of its attack traffic an attacker lies about
     probe_awareness: float = 0.0  # chance an attacker recognises a test and behaves

@@ -22,3 +22,5 @@ One line each, newest at the bottom of its section. "Hit" marks a real problem m
 - Inventors in the same group all accuse one victim, which is the hardest case for the graph.
 - Honest devices also make occasional one-off connections, so "new peer" alone does not prove anything.
 - The controller removes its own baits from ordinary evidence, since it knows it sent them.
+- Hit: colluding partners first hid only their own port, so they exposed each other whenever their ports differed. This made collusion look detectable. Fixed so partners cover for each other fully.
+- Hit: the first tuning run scored close to 100% everywhere, which meant our attackers were too clumsy to teach us anything. Added `lie_share`, an attacker who lies about only part of its attack traffic, to find where detection breaks.

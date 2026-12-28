@@ -24,8 +24,10 @@ class RunningProbe:
 
 
 class ProbeRunner:
-    def __init__(self, loss: float, awareness: float, rng: np.random.Generator):
+    def __init__(self, loss: float, awareness: float, lie_share: float,
+                 rng: np.random.Generator):
         self.loss = loss
+        self.lie_share = lie_share
         self.awareness = awareness
         self.rng = rng
         self.running: list[RunningProbe] = []
@@ -67,9 +69,8 @@ class ProbeRunner:
         count = min(BAITS_PER_TICK, request.trials - probe.done)
         probe.done += count
         hides = attacker is not None and attacker.hides(request.peer, request.port)
-        if hides and not probe.recognised:
-            return
-        probe.reported += int(self.rng.binomial(count, 1 - self.loss))
+        lying = self.lie_share if hides and not probe.recognised else 0.0
+        probe.reported += int(self.rng.binomial(count, (1 - self.loss) * (1 - lying)))
 
 
 def inventions_allowed(attacker: Attacker, victim: str, runner: ProbeRunner) -> bool:

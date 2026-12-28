@@ -24,8 +24,8 @@ class Attacker:
 
     def hides(self, peer: str, port: int) -> bool:
         """The rule deciding which of its own records this device deletes."""
-        if COLLUDE in self.behaviours and peer in self.partners and port == self.port:
-            return True
+        if COLLUDE in self.behaviours and peer in self.partners and port in MALICIOUS_PORTS:
+            return True  # partners cover for each other, whichever of them connected
         return HIDE in self.behaviours and peer in self.targets and port == self.port
 
 

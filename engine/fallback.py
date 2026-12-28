@@ -5,7 +5,7 @@ module asks a different question: is this device behaving oddly for its kind? Od
 is not guilty, so the only outcome is a label asking a human to look.
 """
 
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from statistics import median
 
 from engine.config import EngineConfig
@@ -27,6 +27,12 @@ def robust_scores(values: dict[str, float]) -> dict[str, float]:
     return {name: 0.6745 * (v - centre) / spread for name, v in values.items()}
 
 
+def _take_one(counts: Counter, key: tuple) -> None:
+    counts[key] -= 1
+    if not counts[key]:
+        del counts[key]
+
+
 class Fallback:
     """Watches who each device starts connections to, as told by either end."""
 
@@ -36,21 +42,29 @@ class Fallback:
         self._known_peers: dict[str, set[str]] = defaultdict(set)
         self._known_ports: dict[str, set[int]] = defaultdict(set)
         self._recent: deque[tuple[float, str, str, int]] = deque()
+        # Running counts for the window, so each step only touches what changed.
+        self._peer_count: Counter = Counter()  # (starter, target)
+        self._port_count: Counter = Counter()  # (starter, port)
 
     def ingest(self, records: list[Record], now: float) -> None:
         for r in records:
             starter, target = (r.reporter, r.peer) if r.direction == OUT else (r.peer, r.reporter)
             self._recent.append((r.time, starter, target, r.port))
+            self._peer_count[starter, target] += 1
+            self._port_count[starter, r.port] += 1
             if now <= self.config.learning_period:
                 self._known_peers[starter].add(target)
                 self._known_ports[starter].add(r.port)
         while self._recent and self._recent[0][0] < now - self.config.window:
-            self._recent.popleft()
+            _, starter, target, port = self._recent.popleft()
+            _take_one(self._peer_count, (starter, target))
+            _take_one(self._port_count, (starter, port))
 
     def features(self) -> dict[str, dict[str, float]]:
         peers, ports = defaultdict(set), defaultdict(set)
-        for _, starter, target, port in self._recent:
+        for starter, target in self._peer_count:
             peers[starter].add(target)
+        for starter, port in self._port_count:
             ports[starter].add(port)
         return {
             d: {
