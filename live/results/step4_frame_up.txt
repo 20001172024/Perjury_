@@ -1,0 +1,38 @@
+  22.0s  contradiction Camera-1 says it had 4 connections with Server-1. Server-1 reported 1.
+  22.0s  contradiction Laptop-1 says it had 27 connections with Server-1. Server-1 reported 22.
+  22.0s  prime         Server-1 is a prime suspect: every smallest set of liars includes it.
+  24.0s  test          Testing Server-1 with copies of its disputed traffic (Camera-1, Laptop-1).
+  24.5s  contradiction Laptop-3 says it had 18 connections with Server-1. Server-1 reported 14.
+  28.0s  test          Server-1 reported the test connections. Now blocking the disputed links to see if it invents traffic.
+  38.0s  exonerated    Server-1 passed both tests and is exonerated. Working out the verdict again without it.
+  38.0s  prime         Camera-1 is now a prime suspect: it contradicts a device that passed its tests.
+  38.0s  prime         Laptop-1 is now a prime suspect: it contradicts a device that passed its tests.
+  38.0s  prime         Laptop-3 is now a prime suspect: it contradicts a device that passed its tests.
+  40.5s  test          Testing Camera-1 with copies of its disputed traffic (Server-1).
+  40.5s  test          Testing Laptop-1 with copies of its disputed traffic (Server-1).
+  40.5s  test          Testing Laptop-3 with copies of its disputed traffic (Server-1).
+  44.5s  test          Camera-1 reported the test connections. Now blocking the disputed links to see if it invents traffic.
+  44.5s  test          Laptop-1 reported the test connections. Now blocking the disputed links to see if it invents traffic.
+  44.5s  test          Laptop-3 reported the test connections. Now blocking the disputed links to see if it invents traffic.
+  54.5s  guilty        Guilty. Camera-1 claimed traffic with Server-1 in 12 of 20 moments when that link was blocked. Moved to the decoy network.
+  54.5s  guilty        Guilty. Laptop-1 claimed traffic with Server-1 in 8 of 20 moments when that link was blocked. Moved to the decoy network.
+  54.5s  guilty        Guilty. Laptop-3 claimed traffic with Server-1 in 8 of 20 moments when that link was blocked. Moved to the decoy network.
+
+  scenario           frame
+  seed               7
+  hacked             Camera-1 Laptop-1 Laptop-3
+  convicted          Camera-1 Laptop-1 Laptop-3
+  caught             3
+  missed             0
+  wronged            0
+  delays_s           34.5 34.5 34.5
+  contradictions     3
+  tests              4
+  expected_records   1981
+  lost_records       0
+  p99_report_ms      2.0
+  slowest_report_ms  3.6
+  decoy_steps        638
+  escaped            0
+  late_ticks         0
+  error              
