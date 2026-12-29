@@ -43,13 +43,14 @@ def isolate(ip: str) -> None:
     """
     iptables("-t", "nat", "-A", "OUTPUT", "-p", "tcp", "-o", "eth0", "-j", "REDIRECT")
     iptables("-I", "INPUT", "-i", "eth0", "-j", "DROP")
-    iptables("-I", "OUTPUT", "-o", "eth0", "-j", "DROP")
+    # Redirected packets still count as leaving by eth0 here, so spare those by address.
+    iptables("-I", "OUTPUT", "-o", "eth0", "!", "-d", "127.0.0.1", "-j", "DROP")
 
 
 def release(ip: str) -> None:
     iptables("-t", "nat", "-D", "OUTPUT", "-p", "tcp", "-o", "eth0", "-j", "REDIRECT")
     iptables("-D", "INPUT", "-i", "eth0", "-j", "DROP")
-    iptables("-D", "OUTPUT", "-o", "eth0", "-j", "DROP")
+    iptables("-D", "OUTPUT", "-o", "eth0", "!", "-d", "127.0.0.1", "-j", "DROP")
 
 
 def bait(ip: str, port: int, client_port: int) -> bool:

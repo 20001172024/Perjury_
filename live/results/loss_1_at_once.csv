@@ -1,0 +1,2 @@
+scenario,seed,hacked,convicted,caught,missed,wronged,delays_s,contradictions,tests,expected_records,lost_records,p99_report_ms,slowest_report_ms,decoy_steps,escaped,late_ticks,error
+honest,6000,,,0,0,0,,0,0,2644,0,1.6,4.3,0,0,0,

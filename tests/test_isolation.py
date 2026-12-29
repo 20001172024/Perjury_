@@ -9,7 +9,7 @@ from pathlib import Path
 from engine import messages
 
 ROOT = Path(__file__).parent.parent
-FORBIDDEN = {"sim", "api", "eval", "cli"}
+FORBIDDEN = {"sim", "live", "api", "eval", "cli"}
 
 
 def imported_packages(path: Path) -> set[str]:
@@ -34,7 +34,7 @@ def test_engine_never_imports_the_simulator():
 
 def test_importing_the_engine_does_not_load_the_simulator():
     code = ("import sys, engine.court; "
-            "assert not [m for m in sys.modules if m.split('.')[0] in {'sim','api','eval'}]")
+            "assert not [m for m in sys.modules if m.split('.')[0] in {'sim','live','api','eval'}]")
     subprocess.run([sys.executable, "-c", code], cwd=ROOT, check=True)
 
 

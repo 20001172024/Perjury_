@@ -16,9 +16,9 @@ WARM_UP_TICKS = 40  # honest traffic before any attack, so both sides have histo
 
 class Trial:
     def __init__(self, sim: SimConfig, engine: EngineConfig | None = None,
-                 intervene: bool = True):
-        self.network = Network(sim)
-        self.court = Court(dict(SEGMENTS), engine)
+                 intervene: bool = True, network: Network | None = None):
+        self.network = network or Network(sim)  # `network` can be a live one
+        self.court = Court({d: SEGMENTS[d] for d in self.network.devices}, engine)
         self.intervene = intervene  # False = watch only, used to score the baselines
         self.attack_tick: int | None = None
 
