@@ -20,7 +20,7 @@ CONNECT_TIMEOUT = 0.4
 # the starter, so each end sees it once, and it proves that both took part.
 HANDSHAKE = "tcp[tcpflags] & (tcp-syn|tcp-ack) == (tcp-syn|tcp-ack)"
 LINE = re.compile(r"^(\d+\.\d+) IP (\d+\.\d+\.\d+\.\d+)\.(\d+) > (\d+\.\d+\.\d+\.\d+)\.(\d+): "
-                  r"Flags \[S\.\]")
+                  r"Flags \[S\.\], seq (\d+)")
 
 _out = threading.Lock()
 
@@ -36,13 +36,36 @@ def parse(line: str, own_ip: str) -> dict | None:
     found = LINE.match(line)
     if not found:
         return None
-    seen, target, port, starter, client_port = found.groups()
+    seen, target, port, starter, client_port, sequence = found.groups()
     if own_ip not in (target, starter):
         return None
     started_here = starter == own_ip
     return {"time": float(seen), "peer": target if started_here else starter,
             "direction": "out" if started_here else "in", "port": int(port),
-            "client_port": int(client_port)}
+            "client_port": int(client_port), "sequence": int(sequence)}
+
+
+class Handshakes:
+    """Recognises a handshake packet that was sent again.
+
+    If a block cuts a handshake in half, the target resends its reply for up to a
+    minute. Counted as new, those would look like connections on a blocked link.
+    A resend repeats the sequence number, which a new connection would not.
+    """
+
+    MEMORY = 120.0  # seconds, longer than Linux keeps resending
+
+    def __init__(self):
+        self.seen: dict[tuple, float] = {}
+
+    def is_new(self, record: dict) -> bool:
+        key = (record["peer"], record["port"], record["client_port"], record["sequence"])
+        if key in self.seen:
+            return False
+        self.seen[key] = record["time"]
+        while next(iter(self.seen.values())) < record["time"] - self.MEMORY:
+            del self.seen[next(iter(self.seen))]  # oldest first
+        return True
 
 
 class Tamper:
@@ -89,17 +112,11 @@ def capture(own_ip: str, tamper: Tamper) -> None:
         say({"kind": "error", "text": said})
         return
     say({"kind": "ready"})
-    recent: dict[tuple, float] = {}
+    handshakes = Handshakes()
     for line in process.stdout:
         record = parse(line, own_ip)
-        if record is None:
+        if record is None or not handshakes.is_new(record):
             continue
-        key = (record["peer"], record["direction"], record["port"], record["client_port"])
-        if record["time"] - recent.get(key, 0) < 5:
-            continue  # the same handshake, sent again
-        recent[key] = record["time"]
-        if len(recent) > 5000:
-            recent.clear()
         if tamper.allows(record):
             say({"kind": "record", **record})
     say({"kind": "error", "text": "tcpdump stopped"})

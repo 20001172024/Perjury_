@@ -39,7 +39,7 @@ def play(scenario: str, seed: int, ticks: int = ATTACK_TICKS, device: str | None
     row = {"scenario": scenario, "seed": seed, "hacked": "", "convicted": "", "caught": 0,
            "missed": 0, "wronged": 0, "delays_s": "", "contradictions": 0, "tests": 0,
            "expected_records": 0, "lost_records": 0, "p99_report_ms": "", "slowest_report_ms": "",
-           "decoy_steps": 0, "escaped": 0, "late_ticks": 0, "error": ""}
+           "decoy_steps": 0, "escaped": 0, "escape_details": "", "late_ticks": 0, "error": ""}
     events: list = []
     network = None
     try:
@@ -66,7 +66,8 @@ def play(scenario: str, seed: int, ticks: int = ATTACK_TICKS, device: str | None
             "p99_report_ms": round(1000 * delays[int(len(delays) * 0.99)], 1),
             "slowest_report_ms": round(1000 * delays[-1], 1),
             "decoy_steps": sum(c.steps_absorbed for c in network.decoy.cells.values()),
-            "escaped": len(network.escaped), **log_loss(network),
+            "escaped": len(network.escaped),
+            "escape_details": str(network.escaped or ""), **log_loss(network),
         }
     except LiveError as error:
         row["error"] = str(error)

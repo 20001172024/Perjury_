@@ -18,7 +18,9 @@ from live.measure import RESULTS, write_csv
 from live.rounds import play
 
 PLAN = ["honest"] * 20 + ["hide"] * 7 + ["invent"] * 6 + ["frame"] * 7
-FIRST_SEED = 7000  # never used while building
+# Seeds 7000 to 7039 were the first run (results/first_run). They exposed a fault in how
+# resent packets were reported, so the final run uses new ones.
+FIRST_SEED = 7100
 AT_ONCE = 4  # measured to cause no extra log loss (live/measure.py)
 
 
@@ -46,8 +48,8 @@ def summary(rows: list[dict]) -> str:
         perfect = sum(r["missed"] == 0 and r["wronged"] == 0 for r in group)
         delays = sorted(float(x) for r in group for x in r["delays_s"].split())
         middle = f", median {delays[len(delays) // 2]:.1f} s to convict" if delays else ""
-        lines.append(f"{scenario}: {share(caught, caught + missed)} hacked devices caught, "
-                     f"{perfect} of {len(group)} rounds fully correct, "
+        lines.append(f"{scenario}: {share(perfect, len(group))} rounds fully correct, "
+                     f"{caught} of {caught + missed} hacked devices caught, "
                      f"{sum(r['wronged'] for r in group)} innocent convicted{middle}")
     lost, expected = (sum(r[k] for r in good) for k in ("lost_records", "expected_records"))
     lines.append(f"Honest reports missing: {lost} of {expected}")

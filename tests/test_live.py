@@ -10,7 +10,7 @@ import pytest
 from engine.config import EngineConfig
 from engine.messages import SILENCE, ProbeRequest
 from live.config import TIMING_FIELDS, live_engine
-from live.device.agent import Tamper, parse
+from live.device.agent import Handshakes, Tamper, parse
 from live.probes import LiveProbe, LiveProbes
 
 needs_docker = pytest.mark.skipif(os.environ.get("PERJURY_LIVE") != "1",
@@ -25,6 +25,15 @@ def test_both_ends_read_the_same_handshake():
     assert (client["direction"], client["peer"]) == ("out", "172.18.0.2")
     for shared in ("time", "port", "client_port"):
         assert server[shared] == client[shared]
+
+
+def test_a_resent_handshake_is_reported_once():
+    handshakes = Handshakes()
+    record = parse(LINE, "172.18.0.2")
+    assert handshakes.is_new(record)
+    for later in (1, 7, 15, 31):
+        assert not handshakes.is_new({**record, "time": record["time"] + later})
+    assert handshakes.is_new({**record, "time": record["time"] + 32, "sequence": 9})
 
 
 def test_other_lines_are_ignored():

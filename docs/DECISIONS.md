@@ -42,3 +42,13 @@ One line each, newest at the bottom of its section. "Hit" marks a real problem m
 - Hit: the decoy panel first said "0 real devices reached" as fixed text. It is now measured by the simulator.
 - Hit: the network drawing stretched its own container and pushed the reveal button under the court record. Drawings are now positioned so they cannot affect layout.
 - `web/dist` is committed, so the demo laptop needs neither Node nor internet.
+
+## Live network
+- Asked for after the simulator was finished, so this branch goes beyond the "simulation only" rule: it captures real packets, but only inside an isolated Docker network, and there is still no malware.
+- Control messages use Docker's stdin and stdout. This keeps them out of the evidence and also works where the host can't reach container addresses.
+- Devices have no firewall rights. The controller enters separately, so a hacked device can't undo a block.
+- A record is written when the second handshake packet is seen, because each end sees it exactly once and it proves both took part.
+- Only baits whose handshake completed count as trials, and baits wait while another test blocks the link.
+- Hit: tcpdump exited at once inside a container with no capabilities. It needs to switch user, so two were added back.
+- Hit: the decoy first dropped the guilty device's connections instead of answering them, because redirected packets still look as if they leave by the old interface.
+- Hit: the first 40 rounds showed two connections escaping a decoy. Replays didn't repeat it. The likely cause was then reproduced: a handshake cut in half by the firewall is resent after 7 and 15 seconds, and the agent reported each resend as a new connection. Resends are now recognised by sequence number, and 40 new rounds were run on new seeds. The first run is kept.

@@ -52,7 +52,7 @@ class LiveNetwork(Network):
         self.truth: list[dict] = []  # real connections made, for measurement only
         self.seen: dict[str, set[Connection]] = defaultdict(set)  # what each device reported
         self.delays: list[float] = []  # seconds from handshake to report arriving
-        self.escaped: list[Connection] = []  # guilty devices' connections seen by others
+        self.escaped: list[tuple[Connection, float]] = []  # guilty devices' connections seen by others
         self._isolated_at: dict[str, float] = {}
         ports = sorted({*PORTS.values(), FILE_SHARING, DATABASE, *MALICIOUS_PORTS})
         self.cluster = Cluster(self.devices, ports, config.seed)
@@ -159,7 +159,7 @@ class LiveNetwork(Network):
         self.seen[device].add(connection)
         left = self._isolated_at.get(peer)
         if left is not None and report["time"] > left:
-            self.escaped.append(connection)
+            self.escaped.append((connection, round(report["time"] - left, 2)))
         # tcpdump sees the handshake, not the payload, so size is unknown.
         return Record(device, peer, report["direction"], report["port"], 0,
                       report["time"] - self.started)
