@@ -1,0 +1,28 @@
+  22.5s  contradiction Camera-1 says it had 2 connections with Laptop-2. Laptop-2 reported 0.
+  22.5s  disputed      Camera-1 is disputed: some smallest sets of liars include it, others do not.
+  22.5s  disputed      Laptop-2 is disputed: some smallest sets of liars include it, others do not.
+  23.0s  contradiction Server-1 says it had 17 connections with Laptop-2. Laptop-2 reported 12.
+  23.0s  cleared       Camera-1 is cleared for now: the simplest explanation no longer needs it.
+  23.0s  prime         Laptop-2 is a prime suspect: every smallest set of liars includes it.
+  24.5s  test          Testing Laptop-2 with copies of its disputed traffic (Camera-1, Server-1).
+  26.5s  contradiction Sensor-1 says it had 2 connections with Laptop-2. Laptop-2 reported 0.
+  28.5s  guilty        Guilty. Laptop-2 left out 24 of 24 test connections that copied its disputed traffic with Camera-1 (port 3389). Moved to the decoy network.
+
+  scenario           hide
+  seed               7
+  hacked             Laptop-2
+  convicted          Laptop-2
+  caught             1
+  missed             0
+  wronged            0
+  delays_s           8.5
+  contradictions     3
+  tests              1
+  expected_records   1472
+  lost_records       0
+  p99_report_ms      1.5
+  slowest_report_ms  3.0
+  decoy_steps        231
+  escaped            0
+  late_ticks         0
+  error              
