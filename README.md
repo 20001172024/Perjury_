@@ -10,7 +10,7 @@ confirmed liars into a decoy network.
 
 Built solo for the Dunesday hackathon (IGDTUW), Track 1: Project Doomsday.
 
-> **The app and the main results are simulated.** This branch also has a small [live
+> **The app and the main results are simulated.** There is also a small [live
 > network](docs/LIVE.md) of 8 Docker containers with real connections and real packet capture, kept
 > inside an isolated Docker network. There is no real malware or scanning anywhere, and no result
 > comes from a real-world network.
@@ -172,7 +172,8 @@ The benchmark took about 10 minutes on 4 cores. `python -m eval.tune` repeats th
 - Colluding devices are invisible while they lie only about each other.
 - An attacker who recognises probes can pass them.
 - Both ends must report logs. Unmanaged devices and outside servers give one side only.
-- Results come from simulated traffic, not a real network.
+- The main results come from simulated traffic. The live rounds use real connections, but between
+  containers on one computer with scripted attackers. Nothing has been tested on a real-world network.
 - The bait arrives *at* the suspect. An attacker that hid only the connections it started, and
   not those it received, would need a different bait.
 - The set of hacked devices is fixed during a run. Attackers reach new devices but do not infect
@@ -191,6 +192,7 @@ active interrogation with appeal, and a decoy network.
 ## Open-source libraries
 
 FastAPI, Uvicorn, NumPy, SciPy, pytest, HTTPX, Matplotlib, React, Vite, TypeScript, d3-force,
-Public Sans and Courier Prime (both SIL Open Font License, bundled through Fontsource).
+Public Sans and Courier Prime (both SIL Open Font License, bundled through Fontsource). The live
+network also uses Docker, Debian, tcpdump and iptables.
 
 Design choices and the problems met along the way are in [`docs/DECISIONS.md`](docs/DECISIONS.md).
