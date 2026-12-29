@@ -41,6 +41,19 @@ There is also a command-line version:
 .venv/bin/python cli.py frame --seed 7
 ```
 
+To run the tests, install the development requirements, then run pytest:
+
+```bash
+.venv/bin/pip install -r requirements-dev.txt
+```
+
+```bash
+.venv/bin/python -m pytest
+```
+
+The tests that start real containers are skipped unless `PERJURY_LIVE=1` is set; see
+[`docs/LIVE.md`](docs/LIVE.md).
+
 ## How it works
 
 1. **Evidence.** Match the two ends' records one-to-one. Lost logs also cause mismatches, so a
