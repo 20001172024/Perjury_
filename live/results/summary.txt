@@ -1,0 +1,9 @@
+Rounds: 40, broken: 0
+Honest rounds with an innocent device convicted: 0 of 20 (95% interval 0% to 17%)
+Honest rounds with any contradiction: 0 of 20
+hide: 7 of 7 (95% interval 59% to 100%) rounds fully correct, 7 of 7 hacked devices caught, 0 innocent convicted, median 9.0 s to convict
+invent: 6 of 6 (95% interval 54% to 100%) rounds fully correct, 6 of 6 hacked devices caught, 0 innocent convicted, median 18.0 s to convict
+frame: 7 of 7 (95% interval 59% to 100%) rounds fully correct, 21 of 21 hacked devices caught, 0 innocent convicted, median 34.0 s to convict
+Honest reports missing: 0 of 100758
+Connections that escaped a decoy: 0
+Ticks that ran late: 0

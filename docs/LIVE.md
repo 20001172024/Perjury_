@@ -69,7 +69,34 @@ silence trials, the error levels and the 1% loss estimate are the same as in the
 - **Fewer devices.** There are 8 instead of 24, so segments are small and the "unusual behaviour"
   label means little here.
 
-RESULTS_HERE
+## Results
+
+**Honest log loss, measured first** (`python -m live.measure --runs 8 --at-once 4`): 0 of 22,830
+reports missing, so below 0.016% with 95% confidence. The detector still assumes 1%.
+
+**Forty rounds** (`python -m live.benchmark`, seeds 7100 to 7139). Each lasted 100 real seconds. The
+mix was fixed in advance and no round was retried.
+
+| Rounds | Fully correct | Hacked devices caught | Innocent convicted | Median time to convict |
+|---|---|---|---|---|
+| 20 honest | 20 (no contradictions at all) | none to catch | 0 | |
+| 7 hide | 7 | 7 of 7 | 0 | 9.0 s |
+| 6 invent | 6 | 6 of 6 | 0 | 18.0 s |
+| 7 frame-up, 3 attackers each | 7 | 21 of 21 | 0 | 34.0 s |
+
+No round broke, no tick ran late, 0 of 100,758 honest reports were missing, and nothing escaped a
+decoy. Raw data is in `live/results/`.
+
+**How much this proves.** These are small samples. With 0 wrong convictions in 20 honest rounds, the
+true rate could still be as high as 17%. With 7 of 7 correct, the true success rate could be as low
+as 59%. The attackers also lie about everything, which is the easy case.
+
+**The first run had a fault.** An earlier 40 rounds (seeds 7000 to 7039, kept in
+`live/results/first_run/`) also got every verdict right, but recorded two connections escaping a
+decoy in one frame-up. Four replays of that round did not repeat it. The likely cause was reproduced
+separately: when the firewall cuts a handshake in half, the other end resends its packet after 7 and
+15 seconds, and our reporting code logged each resend as a new connection. That was fixed, and the 40
+rounds above were run afterwards on new seeds.
 
 ## Limits
 

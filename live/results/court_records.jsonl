@@ -1,0 +1,275 @@
+{"seed": 7120, "time": 21.500341653823853, "kind": "contradiction", "devices": ["Laptop-3", "Sensor-1"], "text": "Laptop-3 says it had 2 connections with Sensor-1. Sensor-1 reported 0."}
+{"seed": 7120, "time": 21.500341653823853, "kind": "disputed", "devices": ["Laptop-3"], "text": "Laptop-3 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7120, "time": 21.500341653823853, "kind": "disputed", "devices": ["Sensor-1"], "text": "Sensor-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7120, "time": 23.00032901763916, "kind": "contradiction", "devices": ["Sensor-1", "Server-3"], "text": "Server-3 says it had 16 connections with Sensor-1. Sensor-1 reported 12."}
+{"seed": 7120, "time": 23.00032901763916, "kind": "cleared", "devices": ["Laptop-3"], "text": "Laptop-3 is cleared for now: the simplest explanation no longer needs it."}
+{"seed": 7120, "time": 23.00032901763916, "kind": "prime", "devices": ["Sensor-1"], "text": "Sensor-1 is a prime suspect: every smallest set of liars includes it."}
+{"seed": 7120, "time": 23.500410556793213, "kind": "test", "devices": ["Sensor-1"], "text": "Testing Sensor-1 with copies of its disputed traffic (Laptop-3, Server-3)."}
+{"seed": 7120, "time": 26.500404119491577, "kind": "contradiction", "devices": ["Laptop-1", "Sensor-1"], "text": "Laptop-1 says it had 2 connections with Sensor-1. Sensor-1 reported 0."}
+{"seed": 7120, "time": 27.50044846534729, "kind": "guilty", "devices": ["Sensor-1"], "text": "Guilty. Sensor-1 left out 24 of 24 test connections that copied its disputed traffic with Laptop-3 (port 23). Moved to the decoy network."}
+{"seed": 7121, "time": 22.500690460205078, "kind": "contradiction", "devices": ["Laptop-3", "Server-1"], "text": "Server-1 says it had 23 connections with Laptop-3. Laptop-3 reported 18."}
+{"seed": 7121, "time": 22.500690460205078, "kind": "disputed", "devices": ["Laptop-3"], "text": "Laptop-3 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7121, "time": 22.500690460205078, "kind": "disputed", "devices": ["Server-1"], "text": "Server-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7121, "time": 24.000256776809692, "kind": "contradiction", "devices": ["Laptop-2", "Laptop-3"], "text": "Laptop-2 says it had 2 connections with Laptop-3. Laptop-3 reported 0."}
+{"seed": 7121, "time": 24.000256776809692, "kind": "prime", "devices": ["Laptop-3"], "text": "Laptop-3 is a prime suspect: every smallest set of liars includes it."}
+{"seed": 7121, "time": 24.000256776809692, "kind": "cleared", "devices": ["Server-1"], "text": "Server-1 is cleared for now: the simplest explanation no longer needs it."}
+{"seed": 7121, "time": 25.000314235687256, "kind": "test", "devices": ["Laptop-3"], "text": "Testing Laptop-3 with copies of its disputed traffic (Server-1, Laptop-2)."}
+{"seed": 7121, "time": 27.500283241271973, "kind": "contradiction", "devices": ["Laptop-3", "Sensor-1"], "text": "Sensor-1 says it had 3 connections with Laptop-3. Laptop-3 reported 0."}
+{"seed": 7121, "time": 29.00032615661621, "kind": "guilty", "devices": ["Laptop-3"], "text": "Guilty. Laptop-3 left out 24 of 24 test connections that copied its disputed traffic with Server-1 (port 3389). Moved to the decoy network."}
+{"seed": 7122, "time": 22.500256538391113, "kind": "contradiction", "devices": ["Server-1", "Server-3"], "text": "Server-1 says it had 9 connections with Server-3. Server-3 reported 6."}
+{"seed": 7122, "time": 22.500256538391113, "kind": "disputed", "devices": ["Server-1"], "text": "Server-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7122, "time": 22.500256538391113, "kind": "disputed", "devices": ["Server-3"], "text": "Server-3 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7122, "time": 23.50037908554077, "kind": "contradiction", "devices": ["Camera-1", "Server-3"], "text": "Camera-1 says it had 14 connections with Server-3. Server-3 reported 10."}
+{"seed": 7122, "time": 23.50037908554077, "kind": "cleared", "devices": ["Server-1"], "text": "Server-1 is cleared for now: the simplest explanation no longer needs it."}
+{"seed": 7122, "time": 23.50037908554077, "kind": "prime", "devices": ["Server-3"], "text": "Server-3 is a prime suspect: every smallest set of liars includes it."}
+{"seed": 7122, "time": 24.500275135040283, "kind": "test", "devices": ["Server-3"], "text": "Testing Server-3 with copies of its disputed traffic (Server-1, Camera-1)."}
+{"seed": 7122, "time": 28.50041699409485, "kind": "guilty", "devices": ["Server-3"], "text": "Guilty. Server-3 left out 24 of 24 test connections that copied its disputed traffic with Server-1 (port 3389). Moved to the decoy network."}
+{"seed": 7123, "time": 22.500290632247925, "kind": "contradiction", "devices": ["Camera-1", "Server-2"], "text": "Camera-1 says it had 15 connections with Server-2. Server-2 reported 11."}
+{"seed": 7123, "time": 22.500290632247925, "kind": "contradiction", "devices": ["Server-2", "Server-3"], "text": "Server-3 says it had 3 connections with Server-2. Server-2 reported 1."}
+{"seed": 7123, "time": 22.500290632247925, "kind": "prime", "devices": ["Server-2"], "text": "Server-2 is a prime suspect: every smallest set of liars includes it."}
+{"seed": 7123, "time": 25.00020456314087, "kind": "test", "devices": ["Server-2"], "text": "Testing Server-2 with copies of its disputed traffic (Camera-1, Server-3)."}
+{"seed": 7123, "time": 27.000430822372437, "kind": "contradiction", "devices": ["Sensor-1", "Server-2"], "text": "Sensor-1 says it had 2 connections with Server-2. Server-2 reported 0."}
+{"seed": 7123, "time": 29.000346899032593, "kind": "guilty", "devices": ["Server-2"], "text": "Guilty. Server-2 left out 24 of 24 test connections that copied its disputed traffic with Camera-1 (port 3389). Moved to the decoy network."}
+{"seed": 7124, "time": 22.5003080368042, "kind": "contradiction", "devices": ["Laptop-3", "Server-2"], "text": "Laptop-3 says it had 17 connections with Server-2. Server-2 reported 13."}
+{"seed": 7124, "time": 22.5003080368042, "kind": "disputed", "devices": ["Laptop-3"], "text": "Laptop-3 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7124, "time": 22.5003080368042, "kind": "disputed", "devices": ["Server-2"], "text": "Server-2 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7124, "time": 24.00032949447632, "kind": "contradiction", "devices": ["Camera-1", "Server-2"], "text": "Camera-1 says it had 8 connections with Server-2. Server-2 reported 5."}
+{"seed": 7124, "time": 24.00032949447632, "kind": "cleared", "devices": ["Laptop-3"], "text": "Laptop-3 is cleared for now: the simplest explanation no longer needs it."}
+{"seed": 7124, "time": 24.00032949447632, "kind": "prime", "devices": ["Server-2"], "text": "Server-2 is a prime suspect: every smallest set of liars includes it."}
+{"seed": 7124, "time": 25.000367641448975, "kind": "test", "devices": ["Server-2"], "text": "Testing Server-2 with copies of its disputed traffic (Camera-1, Laptop-3)."}
+{"seed": 7124, "time": 29.00035047531128, "kind": "guilty", "devices": ["Server-2"], "text": "Guilty. Server-2 left out 24 of 24 test connections that copied its disputed traffic with Camera-1 (port 4444). Moved to the decoy network."}
+{"seed": 7125, "time": 25.00029420852661, "kind": "contradiction", "devices": ["Sensor-1", "Server-3"], "text": "Server-3 says it had 13 connections with Sensor-1. Sensor-1 reported 8."}
+{"seed": 7125, "time": 25.00029420852661, "kind": "disputed", "devices": ["Sensor-1"], "text": "Sensor-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7125, "time": 25.00029420852661, "kind": "disputed", "devices": ["Server-3"], "text": "Server-3 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7125, "time": 25.50049328804016, "kind": "contradiction", "devices": ["Sensor-1", "Server-1"], "text": "Server-1 says it had 2 connections with Sensor-1. Sensor-1 reported 0."}
+{"seed": 7125, "time": 25.50049328804016, "kind": "prime", "devices": ["Sensor-1"], "text": "Sensor-1 is a prime suspect: every smallest set of liars includes it."}
+{"seed": 7125, "time": 25.50049328804016, "kind": "cleared", "devices": ["Server-3"], "text": "Server-3 is cleared for now: the simplest explanation no longer needs it."}
+{"seed": 7125, "time": 26.500439882278442, "kind": "contradiction", "devices": ["Sensor-1", "Server-2"], "text": "Server-2 says it had 2 connections with Sensor-1. Sensor-1 reported 0."}
+{"seed": 7125, "time": 27.000296354293823, "kind": "test", "devices": ["Sensor-1"], "text": "Testing Sensor-1 with copies of its disputed traffic (Server-3, Server-1, Server-2)."}
+{"seed": 7125, "time": 31.000494241714478, "kind": "guilty", "devices": ["Sensor-1"], "text": "Guilty. Sensor-1 left out 24 of 24 test connections that copied its disputed traffic with Server-3 (port 23). Moved to the decoy network."}
+{"seed": 7126, "time": 23.000495672225952, "kind": "contradiction", "devices": ["Laptop-2", "Server-1"], "text": "Laptop-2 says it had 12 connections with Server-1. Server-1 reported 6."}
+{"seed": 7126, "time": 23.000495672225952, "kind": "disputed", "devices": ["Laptop-2"], "text": "Laptop-2 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7126, "time": 23.000495672225952, "kind": "disputed", "devices": ["Server-1"], "text": "Server-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7126, "time": 23.500526666641235, "kind": "contradiction", "devices": ["Server-1", "Server-3"], "text": "Server-3 says it had 12 connections with Server-1. Server-1 reported 8."}
+{"seed": 7126, "time": 23.500526666641235, "kind": "cleared", "devices": ["Laptop-2"], "text": "Laptop-2 is cleared for now: the simplest explanation no longer needs it."}
+{"seed": 7126, "time": 23.500526666641235, "kind": "prime", "devices": ["Server-1"], "text": "Server-1 is a prime suspect: every smallest set of liars includes it."}
+{"seed": 7126, "time": 25.50035309791565, "kind": "test", "devices": ["Server-1"], "text": "Testing Server-1 with copies of its disputed traffic (Laptop-2, Server-3)."}
+{"seed": 7126, "time": 27.50040602684021, "kind": "contradiction", "devices": ["Server-1", "Server-2"], "text": "Server-2 says it had 12 connections with Server-1. Server-1 reported 9."}
+{"seed": 7126, "time": 29.500991821289062, "kind": "guilty", "devices": ["Server-1"], "text": "Guilty. Server-1 left out 24 of 24 test connections that copied its disputed traffic with Laptop-2 (port 23). Moved to the decoy network."}
+{"seed": 7127, "time": 22.000335693359375, "kind": "contradiction", "devices": ["Camera-1", "Laptop-3"], "text": "Camera-1 says it had 4 connections with Laptop-3. Laptop-3 reported 0."}
+{"seed": 7127, "time": 22.000335693359375, "kind": "disputed", "devices": ["Camera-1"], "text": "Camera-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7127, "time": 22.000335693359375, "kind": "disputed", "devices": ["Laptop-3"], "text": "Laptop-3 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7127, "time": 24.00048542022705, "kind": "test", "devices": ["Camera-1"], "text": "Testing Camera-1 with copies of its disputed traffic (Laptop-3)."}
+{"seed": 7127, "time": 24.00048542022705, "kind": "test", "devices": ["Laptop-3"], "text": "Testing Laptop-3 with copies of its disputed traffic (Camera-1)."}
+{"seed": 7127, "time": 28.000645399093628, "kind": "test", "devices": ["Camera-1"], "text": "Camera-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7127, "time": 28.000645399093628, "kind": "test", "devices": ["Laptop-3"], "text": "Laptop-3 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7127, "time": 38.000489950180054, "kind": "guilty", "devices": ["Camera-1"], "text": "Guilty. Camera-1 claimed traffic with Laptop-3 in 9 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7127, "time": 38.000489950180054, "kind": "exonerated", "devices": ["Laptop-3"], "text": "Laptop-3 passed both tests and is exonerated. Working out the verdict again without it."}
+{"seed": 7128, "time": 24.00031614303589, "kind": "contradiction", "devices": ["Laptop-2", "Server-1"], "text": "Laptop-2 says it had 34 connections with Server-1. Server-1 reported 29."}
+{"seed": 7128, "time": 24.00031614303589, "kind": "disputed", "devices": ["Laptop-2"], "text": "Laptop-2 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7128, "time": 24.00031614303589, "kind": "disputed", "devices": ["Server-1"], "text": "Server-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7128, "time": 26.000420570373535, "kind": "test", "devices": ["Laptop-2"], "text": "Testing Laptop-2 with copies of its disputed traffic (Server-1)."}
+{"seed": 7128, "time": 26.000420570373535, "kind": "test", "devices": ["Server-1"], "text": "Testing Server-1 with copies of its disputed traffic (Laptop-2)."}
+{"seed": 7128, "time": 30.00049066543579, "kind": "test", "devices": ["Laptop-2"], "text": "Laptop-2 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7128, "time": 30.00049066543579, "kind": "test", "devices": ["Server-1"], "text": "Server-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7128, "time": 40.000407695770264, "kind": "guilty", "devices": ["Laptop-2"], "text": "Guilty. Laptop-2 claimed traffic with Server-1 in 14 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7128, "time": 40.000407695770264, "kind": "exonerated", "devices": ["Server-1"], "text": "Server-1 passed both tests and is exonerated. Working out the verdict again without it."}
+{"seed": 7129, "time": 23.000271797180176, "kind": "contradiction", "devices": ["Laptop-1", "Server-1"], "text": "Laptop-1 says it had 15 connections with Server-1. Server-1 reported 11."}
+{"seed": 7129, "time": 23.000271797180176, "kind": "disputed", "devices": ["Laptop-1"], "text": "Laptop-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7129, "time": 23.000271797180176, "kind": "disputed", "devices": ["Server-1"], "text": "Server-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7129, "time": 25.000771284103394, "kind": "test", "devices": ["Laptop-1"], "text": "Testing Laptop-1 with copies of its disputed traffic (Server-1)."}
+{"seed": 7129, "time": 25.000771284103394, "kind": "test", "devices": ["Server-1"], "text": "Testing Server-1 with copies of its disputed traffic (Laptop-1)."}
+{"seed": 7129, "time": 29.000421047210693, "kind": "test", "devices": ["Laptop-1"], "text": "Laptop-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7129, "time": 29.000421047210693, "kind": "test", "devices": ["Server-1"], "text": "Server-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7129, "time": 32.00031566619873, "kind": "suspicious", "devices": ["Laptop-1"], "text": "Laptop-1 is behaving unusually (peers contacted: 5, far above other Staff laptops devices). No proof of lying: a person should look."}
+{"seed": 7129, "time": 39.0003821849823, "kind": "guilty", "devices": ["Laptop-1"], "text": "Guilty. Laptop-1 claimed traffic with Server-1 in 8 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7129, "time": 39.0003821849823, "kind": "exonerated", "devices": ["Server-1"], "text": "Server-1 passed both tests and is exonerated. Working out the verdict again without it."}
+{"seed": 7130, "time": 21.000340223312378, "kind": "contradiction", "devices": ["Laptop-2", "Sensor-1"], "text": "Laptop-2 says it had 3 connections with Sensor-1. Sensor-1 reported 0."}
+{"seed": 7130, "time": 21.000340223312378, "kind": "disputed", "devices": ["Laptop-2"], "text": "Laptop-2 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7130, "time": 21.000340223312378, "kind": "disputed", "devices": ["Sensor-1"], "text": "Sensor-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7130, "time": 23.00034761428833, "kind": "test", "devices": ["Laptop-2"], "text": "Testing Laptop-2 with copies of its disputed traffic (Sensor-1)."}
+{"seed": 7130, "time": 23.00034761428833, "kind": "test", "devices": ["Sensor-1"], "text": "Testing Sensor-1 with copies of its disputed traffic (Laptop-2)."}
+{"seed": 7130, "time": 27.000409603118896, "kind": "test", "devices": ["Laptop-2"], "text": "Laptop-2 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7130, "time": 27.000409603118896, "kind": "test", "devices": ["Sensor-1"], "text": "Sensor-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7130, "time": 37.0004997253418, "kind": "guilty", "devices": ["Laptop-2"], "text": "Guilty. Laptop-2 claimed traffic with Sensor-1 in 10 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7130, "time": 37.0004997253418, "kind": "exonerated", "devices": ["Sensor-1"], "text": "Sensor-1 passed both tests and is exonerated. Working out the verdict again without it."}
+{"seed": 7131, "time": 21.000359058380127, "kind": "contradiction", "devices": ["Laptop-1", "Sensor-1"], "text": "Sensor-1 says it had 2 connections with Laptop-1. Laptop-1 reported 0."}
+{"seed": 7131, "time": 21.000359058380127, "kind": "disputed", "devices": ["Laptop-1"], "text": "Laptop-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7131, "time": 21.000359058380127, "kind": "disputed", "devices": ["Sensor-1"], "text": "Sensor-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7131, "time": 23.000369548797607, "kind": "test", "devices": ["Laptop-1"], "text": "Testing Laptop-1 with copies of its disputed traffic (Sensor-1)."}
+{"seed": 7131, "time": 23.000369548797607, "kind": "test", "devices": ["Sensor-1"], "text": "Testing Sensor-1 with copies of its disputed traffic (Laptop-1)."}
+{"seed": 7131, "time": 27.000305652618408, "kind": "test", "devices": ["Laptop-1"], "text": "Laptop-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7131, "time": 27.000305652618408, "kind": "test", "devices": ["Sensor-1"], "text": "Sensor-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7131, "time": 37.000641107559204, "kind": "exonerated", "devices": ["Laptop-1"], "text": "Laptop-1 passed both tests and is exonerated. Working out the verdict again without it."}
+{"seed": 7131, "time": 37.000641107559204, "kind": "guilty", "devices": ["Sensor-1"], "text": "Guilty. Sensor-1 claimed traffic with Laptop-1 in 11 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7132, "time": 21.000301837921143, "kind": "contradiction", "devices": ["Camera-1", "Laptop-2"], "text": "Camera-1 says it had 4 connections with Laptop-2. Laptop-2 reported 0."}
+{"seed": 7132, "time": 21.000301837921143, "kind": "disputed", "devices": ["Camera-1"], "text": "Camera-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7132, "time": 21.000301837921143, "kind": "disputed", "devices": ["Laptop-2"], "text": "Laptop-2 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7132, "time": 23.500301599502563, "kind": "test", "devices": ["Camera-1"], "text": "Testing Camera-1 with copies of its disputed traffic (Laptop-2)."}
+{"seed": 7132, "time": 23.500301599502563, "kind": "test", "devices": ["Laptop-2"], "text": "Testing Laptop-2 with copies of its disputed traffic (Camera-1)."}
+{"seed": 7132, "time": 27.500340223312378, "kind": "test", "devices": ["Camera-1"], "text": "Camera-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7132, "time": 27.500340223312378, "kind": "test", "devices": ["Laptop-2"], "text": "Laptop-2 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7132, "time": 37.5004677772522, "kind": "guilty", "devices": ["Camera-1"], "text": "Guilty. Camera-1 claimed traffic with Laptop-2 in 12 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7132, "time": 37.5004677772522, "kind": "exonerated", "devices": ["Laptop-2"], "text": "Laptop-2 passed both tests and is exonerated. Working out the verdict again without it."}
+{"seed": 7133, "time": 21.000415325164795, "kind": "contradiction", "devices": ["Laptop-2", "Server-3"], "text": "Laptop-2 says it had 6 connections with Server-3. Server-3 reported 3."}
+{"seed": 7133, "time": 21.000415325164795, "kind": "disputed", "devices": ["Laptop-2"], "text": "Laptop-2 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7133, "time": 21.000415325164795, "kind": "disputed", "devices": ["Server-3"], "text": "Server-3 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7133, "time": 21.500304460525513, "kind": "contradiction", "devices": ["Server-2", "Server-3"], "text": "Server-2 says it had 2 connections with Server-3. Server-3 reported 0."}
+{"seed": 7133, "time": 21.500304460525513, "kind": "cleared", "devices": ["Laptop-2"], "text": "Laptop-2 is cleared for now: the simplest explanation no longer needs it."}
+{"seed": 7133, "time": 21.500304460525513, "kind": "prime", "devices": ["Server-3"], "text": "Server-3 is a prime suspect: every smallest set of liars includes it."}
+{"seed": 7133, "time": 22.000224828720093, "kind": "contradiction", "devices": ["Server-1", "Server-3"], "text": "Server-1 says it had 24 connections with Server-3. Server-3 reported 20."}
+{"seed": 7133, "time": 23.500380039215088, "kind": "test", "devices": ["Server-3"], "text": "Testing Server-3 with copies of its disputed traffic (Server-2, Laptop-2, Server-1)."}
+{"seed": 7133, "time": 26.50033402442932, "kind": "suspicious", "devices": ["Laptop-2"], "text": "Laptop-2 is behaving unusually (new peers: 3, far above other Staff laptops devices). No proof of lying: a person should look."}
+{"seed": 7133, "time": 27.500465631484985, "kind": "test", "devices": ["Server-3"], "text": "Server-3 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7133, "time": 37.50043773651123, "kind": "exonerated", "devices": ["Server-3"], "text": "Server-3 passed both tests and is exonerated. Working out the verdict again without it."}
+{"seed": 7133, "time": 37.50043773651123, "kind": "prime", "devices": ["Laptop-2"], "text": "Laptop-2 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7133, "time": 37.50043773651123, "kind": "prime", "devices": ["Server-1"], "text": "Server-1 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7133, "time": 37.50043773651123, "kind": "prime", "devices": ["Server-2"], "text": "Server-2 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7133, "time": 39.50051546096802, "kind": "test", "devices": ["Laptop-2"], "text": "Testing Laptop-2 with copies of its disputed traffic (Server-3)."}
+{"seed": 7133, "time": 39.50051546096802, "kind": "test", "devices": ["Server-1"], "text": "Testing Server-1 with copies of its disputed traffic (Server-3)."}
+{"seed": 7133, "time": 39.50051546096802, "kind": "test", "devices": ["Server-2"], "text": "Testing Server-2 with copies of its disputed traffic (Server-3)."}
+{"seed": 7133, "time": 43.50046396255493, "kind": "test", "devices": ["Laptop-2"], "text": "Laptop-2 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7133, "time": 43.50046396255493, "kind": "test", "devices": ["Server-1"], "text": "Server-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7133, "time": 43.50046396255493, "kind": "test", "devices": ["Server-2"], "text": "Server-2 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7133, "time": 53.5008909702301, "kind": "guilty", "devices": ["Laptop-2"], "text": "Guilty. Laptop-2 claimed traffic with Server-3 in 13 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7133, "time": 53.5008909702301, "kind": "guilty", "devices": ["Server-1"], "text": "Guilty. Server-1 claimed traffic with Server-3 in 10 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7133, "time": 53.5008909702301, "kind": "guilty", "devices": ["Server-2"], "text": "Guilty. Server-2 claimed traffic with Server-3 in 14 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7134, "time": 21.50030279159546, "kind": "contradiction", "devices": ["Camera-1", "Server-3"], "text": "Server-3 says it had 16 connections with Camera-1. Camera-1 reported 12."}
+{"seed": 7134, "time": 21.50030279159546, "kind": "disputed", "devices": ["Camera-1"], "text": "Camera-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7134, "time": 21.50030279159546, "kind": "disputed", "devices": ["Server-3"], "text": "Server-3 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7134, "time": 23.500314712524414, "kind": "contradiction", "devices": ["Camera-1", "Server-2"], "text": "Server-2 says it had 24 connections with Camera-1. Camera-1 reported 19."}
+{"seed": 7134, "time": 23.500314712524414, "kind": "prime", "devices": ["Camera-1"], "text": "Camera-1 is a prime suspect: every smallest set of liars includes it."}
+{"seed": 7134, "time": 23.500314712524414, "kind": "cleared", "devices": ["Server-3"], "text": "Server-3 is cleared for now: the simplest explanation no longer needs it."}
+{"seed": 7134, "time": 23.500314712524414, "kind": "test", "devices": ["Camera-1"], "text": "Testing Camera-1 with copies of its disputed traffic (Server-3, Server-2)."}
+{"seed": 7134, "time": 24.000500679016113, "kind": "contradiction", "devices": ["Camera-1", "Laptop-2"], "text": "Laptop-2 says it had 2 connections with Camera-1. Camera-1 reported 0."}
+{"seed": 7134, "time": 27.500438928604126, "kind": "test", "devices": ["Camera-1"], "text": "Camera-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7134, "time": 32.00038456916809, "kind": "suspicious", "devices": ["Laptop-2"], "text": "Laptop-2 is behaving unusually (new peers: 3, far above other Staff laptops devices). No proof of lying: a person should look."}
+{"seed": 7134, "time": 37.5006000995636, "kind": "exonerated", "devices": ["Camera-1"], "text": "Camera-1 passed both tests and is exonerated. Working out the verdict again without it."}
+{"seed": 7134, "time": 37.5006000995636, "kind": "prime", "devices": ["Laptop-2"], "text": "Laptop-2 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7134, "time": 37.5006000995636, "kind": "prime", "devices": ["Server-2"], "text": "Server-2 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7134, "time": 37.5006000995636, "kind": "prime", "devices": ["Server-3"], "text": "Server-3 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7134, "time": 40.00036144256592, "kind": "test", "devices": ["Laptop-2"], "text": "Testing Laptop-2 with copies of its disputed traffic (Camera-1)."}
+{"seed": 7134, "time": 40.00036144256592, "kind": "test", "devices": ["Server-2"], "text": "Testing Server-2 with copies of its disputed traffic (Camera-1)."}
+{"seed": 7134, "time": 40.00036144256592, "kind": "test", "devices": ["Server-3"], "text": "Testing Server-3 with copies of its disputed traffic (Camera-1)."}
+{"seed": 7134, "time": 44.00053834915161, "kind": "test", "devices": ["Laptop-2"], "text": "Laptop-2 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7134, "time": 44.00053834915161, "kind": "test", "devices": ["Server-2"], "text": "Server-2 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7134, "time": 44.00053834915161, "kind": "test", "devices": ["Server-3"], "text": "Server-3 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7134, "time": 54.00056290626526, "kind": "guilty", "devices": ["Laptop-2"], "text": "Guilty. Laptop-2 claimed traffic with Camera-1 in 11 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7134, "time": 54.00056290626526, "kind": "guilty", "devices": ["Server-2"], "text": "Guilty. Server-2 claimed traffic with Camera-1 in 12 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7134, "time": 54.00056290626526, "kind": "guilty", "devices": ["Server-3"], "text": "Guilty. Server-3 claimed traffic with Camera-1 in 14 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7135, "time": 22.000324726104736, "kind": "contradiction", "devices": ["Server-1", "Server-2"], "text": "Server-2 says it had 15 connections with Server-1. Server-1 reported 11."}
+{"seed": 7135, "time": 22.000324726104736, "kind": "disputed", "devices": ["Server-1"], "text": "Server-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7135, "time": 22.000324726104736, "kind": "disputed", "devices": ["Server-2"], "text": "Server-2 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7135, "time": 24.0003604888916, "kind": "contradiction", "devices": ["Laptop-3", "Server-1"], "text": "Laptop-3 says it had 32 connections with Server-1. Server-1 reported 25."}
+{"seed": 7135, "time": 24.0003604888916, "kind": "prime", "devices": ["Server-1"], "text": "Server-1 is a prime suspect: every smallest set of liars includes it."}
+{"seed": 7135, "time": 24.0003604888916, "kind": "cleared", "devices": ["Server-2"], "text": "Server-2 is cleared for now: the simplest explanation no longer needs it."}
+{"seed": 7135, "time": 24.0003604888916, "kind": "test", "devices": ["Server-1"], "text": "Testing Server-1 with copies of its disputed traffic (Server-2, Laptop-3)."}
+{"seed": 7135, "time": 24.500385761260986, "kind": "contradiction", "devices": ["Server-1", "Server-3"], "text": "Server-3 says it had 25 connections with Server-1. Server-1 reported 21."}
+{"seed": 7135, "time": 28.00042223930359, "kind": "test", "devices": ["Server-1"], "text": "Server-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7135, "time": 29.00035047531128, "kind": "suspicious", "devices": ["Laptop-3"], "text": "Laptop-3 is behaving unusually (new peers: 3, far above other Staff laptops devices). No proof of lying: a person should look."}
+{"seed": 7135, "time": 38.00055456161499, "kind": "exonerated", "devices": ["Server-1"], "text": "Server-1 passed both tests and is exonerated. Working out the verdict again without it."}
+{"seed": 7135, "time": 38.00055456161499, "kind": "prime", "devices": ["Laptop-3"], "text": "Laptop-3 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7135, "time": 38.00055456161499, "kind": "prime", "devices": ["Server-2"], "text": "Server-2 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7135, "time": 38.00055456161499, "kind": "prime", "devices": ["Server-3"], "text": "Server-3 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7135, "time": 40.500367641448975, "kind": "test", "devices": ["Laptop-3"], "text": "Testing Laptop-3 with copies of its disputed traffic (Server-1)."}
+{"seed": 7135, "time": 40.500367641448975, "kind": "test", "devices": ["Server-2"], "text": "Testing Server-2 with copies of its disputed traffic (Server-1)."}
+{"seed": 7135, "time": 40.500367641448975, "kind": "test", "devices": ["Server-3"], "text": "Testing Server-3 with copies of its disputed traffic (Server-1)."}
+{"seed": 7135, "time": 44.50085473060608, "kind": "test", "devices": ["Laptop-3"], "text": "Laptop-3 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7135, "time": 44.50085473060608, "kind": "test", "devices": ["Server-2"], "text": "Server-2 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7135, "time": 44.50085473060608, "kind": "test", "devices": ["Server-3"], "text": "Server-3 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7135, "time": 54.50075316429138, "kind": "guilty", "devices": ["Laptop-3"], "text": "Guilty. Laptop-3 claimed traffic with Server-1 in 12 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7135, "time": 54.50075316429138, "kind": "guilty", "devices": ["Server-2"], "text": "Guilty. Server-2 claimed traffic with Server-1 in 10 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7135, "time": 54.50075316429138, "kind": "guilty", "devices": ["Server-3"], "text": "Guilty. Server-3 claimed traffic with Server-1 in 14 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7136, "time": 21.500311136245728, "kind": "contradiction", "devices": ["Laptop-2", "Laptop-3"], "text": "Laptop-2 says it had 5 connections with Laptop-3. Laptop-3 reported 1."}
+{"seed": 7136, "time": 21.500311136245728, "kind": "disputed", "devices": ["Laptop-2"], "text": "Laptop-2 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7136, "time": 21.500311136245728, "kind": "disputed", "devices": ["Laptop-3"], "text": "Laptop-3 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7136, "time": 22.00031590461731, "kind": "contradiction", "devices": ["Laptop-3", "Server-2"], "text": "Server-2 says it had 10 connections with Laptop-3. Laptop-3 reported 6."}
+{"seed": 7136, "time": 22.00031590461731, "kind": "cleared", "devices": ["Laptop-2"], "text": "Laptop-2 is cleared for now: the simplest explanation no longer needs it."}
+{"seed": 7136, "time": 22.00031590461731, "kind": "prime", "devices": ["Laptop-3"], "text": "Laptop-3 is a prime suspect: every smallest set of liars includes it."}
+{"seed": 7136, "time": 23.000263214111328, "kind": "contradiction", "devices": ["Laptop-3", "Server-3"], "text": "Server-3 says it had 2 connections with Laptop-3. Laptop-3 reported 0."}
+{"seed": 7136, "time": 24.000324964523315, "kind": "test", "devices": ["Laptop-3"], "text": "Testing Laptop-3 with copies of its disputed traffic (Laptop-2, Server-2, Server-3)."}
+{"seed": 7136, "time": 26.000337600708008, "kind": "suspicious", "devices": ["Laptop-2"], "text": "Laptop-2 is behaving unusually (new peers: 3, far above other Staff laptops devices). No proof of lying: a person should look."}
+{"seed": 7136, "time": 28.00046396255493, "kind": "test", "devices": ["Laptop-3"], "text": "Laptop-3 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7136, "time": 38.00044631958008, "kind": "exonerated", "devices": ["Laptop-3"], "text": "Laptop-3 passed both tests and is exonerated. Working out the verdict again without it."}
+{"seed": 7136, "time": 38.00044631958008, "kind": "prime", "devices": ["Laptop-2"], "text": "Laptop-2 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7136, "time": 38.00044631958008, "kind": "prime", "devices": ["Server-2"], "text": "Server-2 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7136, "time": 38.00044631958008, "kind": "prime", "devices": ["Server-3"], "text": "Server-3 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7136, "time": 40.50033211708069, "kind": "test", "devices": ["Laptop-2"], "text": "Testing Laptop-2 with copies of its disputed traffic (Laptop-3)."}
+{"seed": 7136, "time": 40.50033211708069, "kind": "test", "devices": ["Server-2"], "text": "Testing Server-2 with copies of its disputed traffic (Laptop-3)."}
+{"seed": 7136, "time": 40.50033211708069, "kind": "test", "devices": ["Server-3"], "text": "Testing Server-3 with copies of its disputed traffic (Laptop-3)."}
+{"seed": 7136, "time": 44.50046181678772, "kind": "test", "devices": ["Laptop-2"], "text": "Laptop-2 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7136, "time": 44.50046181678772, "kind": "test", "devices": ["Server-2"], "text": "Server-2 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7136, "time": 44.50046181678772, "kind": "test", "devices": ["Server-3"], "text": "Server-3 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7136, "time": 54.50046920776367, "kind": "guilty", "devices": ["Laptop-2"], "text": "Guilty. Laptop-2 claimed traffic with Laptop-3 in 11 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7136, "time": 54.50046920776367, "kind": "guilty", "devices": ["Server-2"], "text": "Guilty. Server-2 claimed traffic with Laptop-3 in 12 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7136, "time": 54.50046920776367, "kind": "guilty", "devices": ["Server-3"], "text": "Guilty. Server-3 claimed traffic with Laptop-3 in 13 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7137, "time": 21.000306844711304, "kind": "contradiction", "devices": ["Sensor-1", "Server-1"], "text": "Sensor-1 says it had 2 connections with Server-1. Server-1 reported 0."}
+{"seed": 7137, "time": 21.000306844711304, "kind": "disputed", "devices": ["Sensor-1"], "text": "Sensor-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7137, "time": 21.000306844711304, "kind": "disputed", "devices": ["Server-1"], "text": "Server-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7137, "time": 22.500263214111328, "kind": "contradiction", "devices": ["Laptop-2", "Server-1"], "text": "Laptop-2 says it had 16 connections with Server-1. Server-1 reported 12."}
+{"seed": 7137, "time": 22.500263214111328, "kind": "cleared", "devices": ["Sensor-1"], "text": "Sensor-1 is cleared for now: the simplest explanation no longer needs it."}
+{"seed": 7137, "time": 22.500263214111328, "kind": "prime", "devices": ["Server-1"], "text": "Server-1 is a prime suspect: every smallest set of liars includes it."}
+{"seed": 7137, "time": 23.500269889831543, "kind": "test", "devices": ["Server-1"], "text": "Testing Server-1 with copies of its disputed traffic (Sensor-1, Laptop-2)."}
+{"seed": 7137, "time": 24.000250339508057, "kind": "contradiction", "devices": ["Server-1", "Server-3"], "text": "Server-3 says it had 11 connections with Server-1. Server-1 reported 8."}
+{"seed": 7137, "time": 27.500279664993286, "kind": "suspicious", "devices": ["Server-3"], "text": "Server-3 is behaving unusually (new peers: 3, far above other Servers devices). No proof of lying: a person should look."}
+{"seed": 7137, "time": 28.000356912612915, "kind": "test", "devices": ["Server-1"], "text": "Server-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7137, "time": 38.00041079521179, "kind": "exonerated", "devices": ["Server-1"], "text": "Server-1 passed both tests and is exonerated. Working out the verdict again without it."}
+{"seed": 7137, "time": 38.00041079521179, "kind": "prime", "devices": ["Laptop-2"], "text": "Laptop-2 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7137, "time": 38.00041079521179, "kind": "prime", "devices": ["Sensor-1"], "text": "Sensor-1 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7137, "time": 38.00041079521179, "kind": "prime", "devices": ["Server-3"], "text": "Server-3 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7137, "time": 39.000403881073, "kind": "suspicious", "devices": ["Laptop-2"], "text": "Laptop-2 is behaving unusually (new peers: 3, far above other Staff laptops devices). No proof of lying: a person should look."}
+{"seed": 7137, "time": 40.00042676925659, "kind": "test", "devices": ["Laptop-2"], "text": "Testing Laptop-2 with copies of its disputed traffic (Server-1)."}
+{"seed": 7137, "time": 40.00042676925659, "kind": "test", "devices": ["Sensor-1"], "text": "Testing Sensor-1 with copies of its disputed traffic (Server-1)."}
+{"seed": 7137, "time": 40.00042676925659, "kind": "test", "devices": ["Server-3"], "text": "Testing Server-3 with copies of its disputed traffic (Server-1)."}
+{"seed": 7137, "time": 44.000545501708984, "kind": "test", "devices": ["Laptop-2"], "text": "Laptop-2 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7137, "time": 44.000545501708984, "kind": "test", "devices": ["Sensor-1"], "text": "Sensor-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7137, "time": 44.000545501708984, "kind": "test", "devices": ["Server-3"], "text": "Server-3 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7137, "time": 54.000399351119995, "kind": "guilty", "devices": ["Laptop-2"], "text": "Guilty. Laptop-2 claimed traffic with Server-1 in 14 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7137, "time": 54.000399351119995, "kind": "guilty", "devices": ["Sensor-1"], "text": "Guilty. Sensor-1 claimed traffic with Server-1 in 12 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7137, "time": 54.000399351119995, "kind": "guilty", "devices": ["Server-3"], "text": "Guilty. Server-3 claimed traffic with Server-1 in 12 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7138, "time": 21.500261306762695, "kind": "contradiction", "devices": ["Laptop-2", "Server-3"], "text": "Server-3 says it had 2 connections with Laptop-2. Laptop-2 reported 0."}
+{"seed": 7138, "time": 21.500261306762695, "kind": "disputed", "devices": ["Laptop-2"], "text": "Laptop-2 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7138, "time": 21.500261306762695, "kind": "disputed", "devices": ["Server-3"], "text": "Server-3 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7138, "time": 22.00046944618225, "kind": "contradiction", "devices": ["Laptop-2", "Server-1"], "text": "Server-1 says it had 13 connections with Laptop-2. Laptop-2 reported 9."}
+{"seed": 7138, "time": 22.00046944618225, "kind": "contradiction", "devices": ["Laptop-2", "Laptop-3"], "text": "Laptop-3 says it had 2 connections with Laptop-2. Laptop-2 reported 0."}
+{"seed": 7138, "time": 22.00046944618225, "kind": "prime", "devices": ["Laptop-2"], "text": "Laptop-2 is a prime suspect: every smallest set of liars includes it."}
+{"seed": 7138, "time": 22.00046944618225, "kind": "cleared", "devices": ["Server-3"], "text": "Server-3 is cleared for now: the simplest explanation no longer needs it."}
+{"seed": 7138, "time": 23.500291347503662, "kind": "test", "devices": ["Laptop-2"], "text": "Testing Laptop-2 with copies of its disputed traffic (Laptop-3, Server-3, Server-1)."}
+{"seed": 7138, "time": 27.500393629074097, "kind": "test", "devices": ["Laptop-2"], "text": "Laptop-2 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7138, "time": 32.000311851501465, "kind": "suspicious", "devices": ["Laptop-3"], "text": "Laptop-3 is behaving unusually (new peers: 3, far above other Staff laptops devices). No proof of lying: a person should look."}
+{"seed": 7138, "time": 37.50081920623779, "kind": "exonerated", "devices": ["Laptop-2"], "text": "Laptop-2 passed both tests and is exonerated. Working out the verdict again without it."}
+{"seed": 7138, "time": 37.50081920623779, "kind": "prime", "devices": ["Laptop-3"], "text": "Laptop-3 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7138, "time": 37.50081920623779, "kind": "prime", "devices": ["Server-1"], "text": "Server-1 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7138, "time": 37.50081920623779, "kind": "prime", "devices": ["Server-3"], "text": "Server-3 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7138, "time": 40.000367403030396, "kind": "test", "devices": ["Laptop-3"], "text": "Testing Laptop-3 with copies of its disputed traffic (Laptop-2)."}
+{"seed": 7138, "time": 40.000367403030396, "kind": "test", "devices": ["Server-1"], "text": "Testing Server-1 with copies of its disputed traffic (Laptop-2)."}
+{"seed": 7138, "time": 40.000367403030396, "kind": "test", "devices": ["Server-3"], "text": "Testing Server-3 with copies of its disputed traffic (Laptop-2)."}
+{"seed": 7138, "time": 44.00045204162598, "kind": "test", "devices": ["Laptop-3"], "text": "Laptop-3 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7138, "time": 44.00045204162598, "kind": "test", "devices": ["Server-1"], "text": "Server-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7138, "time": 44.00045204162598, "kind": "test", "devices": ["Server-3"], "text": "Server-3 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7138, "time": 54.00045847892761, "kind": "guilty", "devices": ["Laptop-3"], "text": "Guilty. Laptop-3 claimed traffic with Laptop-2 in 12 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7138, "time": 54.00045847892761, "kind": "guilty", "devices": ["Server-1"], "text": "Guilty. Server-1 claimed traffic with Laptop-2 in 12 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7138, "time": 54.00045847892761, "kind": "guilty", "devices": ["Server-3"], "text": "Guilty. Server-3 claimed traffic with Laptop-2 in 13 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7139, "time": 21.500444650650024, "kind": "contradiction", "devices": ["Camera-1", "Server-1"], "text": "Server-1 says it had 2 connections with Camera-1. Camera-1 reported 0."}
+{"seed": 7139, "time": 21.500444650650024, "kind": "disputed", "devices": ["Camera-1"], "text": "Camera-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7139, "time": 21.500444650650024, "kind": "disputed", "devices": ["Server-1"], "text": "Server-1 is disputed: some smallest sets of liars include it, others do not."}
+{"seed": 7139, "time": 22.000386476516724, "kind": "contradiction", "devices": ["Camera-1", "Laptop-1"], "text": "Laptop-1 says it had 2 connections with Camera-1. Camera-1 reported 0."}
+{"seed": 7139, "time": 22.000386476516724, "kind": "prime", "devices": ["Camera-1"], "text": "Camera-1 is a prime suspect: every smallest set of liars includes it."}
+{"seed": 7139, "time": 22.000386476516724, "kind": "cleared", "devices": ["Server-1"], "text": "Server-1 is cleared for now: the simplest explanation no longer needs it."}
+{"seed": 7139, "time": 23.000315189361572, "kind": "contradiction", "devices": ["Camera-1", "Laptop-2"], "text": "Laptop-2 says it had 10 connections with Camera-1. Camera-1 reported 7."}
+{"seed": 7139, "time": 24.000287771224976, "kind": "test", "devices": ["Camera-1"], "text": "Testing Camera-1 with copies of its disputed traffic (Server-1, Laptop-1, Laptop-2)."}
+{"seed": 7139, "time": 28.00032925605774, "kind": "test", "devices": ["Camera-1"], "text": "Camera-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7139, "time": 32.00038409233093, "kind": "suspicious", "devices": ["Server-1"], "text": "Server-1 is behaving unusually (new peers: 3, far above other Servers devices). No proof of lying: a person should look."}
+{"seed": 7139, "time": 38.00067615509033, "kind": "exonerated", "devices": ["Camera-1"], "text": "Camera-1 passed both tests and is exonerated. Working out the verdict again without it."}
+{"seed": 7139, "time": 38.00067615509033, "kind": "prime", "devices": ["Laptop-1"], "text": "Laptop-1 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7139, "time": 38.00067615509033, "kind": "prime", "devices": ["Laptop-2"], "text": "Laptop-2 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7139, "time": 38.00067615509033, "kind": "prime", "devices": ["Server-1"], "text": "Server-1 is now a prime suspect: it contradicts a device that passed its tests."}
+{"seed": 7139, "time": 40.000794649124146, "kind": "test", "devices": ["Laptop-1"], "text": "Testing Laptop-1 with copies of its disputed traffic (Camera-1)."}
+{"seed": 7139, "time": 40.000794649124146, "kind": "test", "devices": ["Laptop-2"], "text": "Testing Laptop-2 with copies of its disputed traffic (Camera-1)."}
+{"seed": 7139, "time": 40.000794649124146, "kind": "test", "devices": ["Server-1"], "text": "Testing Server-1 with copies of its disputed traffic (Camera-1)."}
+{"seed": 7139, "time": 44.00045442581177, "kind": "test", "devices": ["Laptop-2"], "text": "Laptop-2 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7139, "time": 44.00045442581177, "kind": "test", "devices": ["Server-1"], "text": "Server-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7139, "time": 44.50042271614075, "kind": "test", "devices": ["Laptop-1"], "text": "Laptop-1 reported the test connections. Now blocking the disputed links to see if it invents traffic."}
+{"seed": 7139, "time": 54.00104260444641, "kind": "guilty", "devices": ["Laptop-2"], "text": "Guilty. Laptop-2 claimed traffic with Camera-1 in 12 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7139, "time": 54.00104260444641, "kind": "guilty", "devices": ["Server-1"], "text": "Guilty. Server-1 claimed traffic with Camera-1 in 17 of 20 moments when that link was blocked. Moved to the decoy network."}
+{"seed": 7139, "time": 54.500468015670776, "kind": "guilty", "devices": ["Laptop-1"], "text": "Guilty. Laptop-1 claimed traffic with Camera-1 in 11 of 20 moments when that link was blocked. Moved to the decoy network."}

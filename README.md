@@ -10,8 +10,10 @@ confirmed liars into a decoy network.
 
 Built solo for the Dunesday hackathon (IGDTUW), Track 1: Project Doomsday.
 
-> **Everything here is simulated.** There is no real malware, scanning or packet capture, and no
-> result comes from a real network.
+> **The app and the main results are simulated.** This branch also has a small [live
+> network](docs/LIVE.md) of 8 Docker containers with real connections and real packet capture, kept
+> inside an isolated Docker network. There is no real malware or scanning anywhere, and no result
+> comes from a real-world network.
 
 ## Run it
 
@@ -62,6 +64,7 @@ person to look and never convicts.
 ```
 sim/      the network, the attackers, the tests, the decoy   (knows the truth)
 engine/   evidence, verdict, interrogation, fallback         (never knows the truth)
+live/     8 Docker containers in place of sim/, see docs/LIVE.md
 api/      joins the two; REST and WebSocket
 web/      React interface
 eval/     tuning, benchmark, charts, results
@@ -133,6 +136,13 @@ Minimum vertex cover is NP-hard, so the solver has a budget and says "unresolved
 guess. The slowest verdict in the benchmark took 42 ms. On random graphs, which are harder than
 real contradiction graphs, every dispute with up to 30 devices was solved exactly. Unresolved
 disputes began to appear at 40 (`eval/results/solve_time.csv`).
+
+### On real connections
+
+With 8 Docker containers and the same detector, all 40 test rounds ended in the right verdict: 20
+honest and 20 with attackers who hide, invent or frame. This is a small sample of easy attackers on
+one computer with almost no log loss. [`docs/LIVE.md`](docs/LIVE.md) has the method, the timing
+changes, the limits and a fault found in the first run.
 
 ### Reproduce
 
