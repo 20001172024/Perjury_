@@ -8,7 +8,7 @@ it. If a hacked device hides or invents a record, the other end's record disagre
 the smallest set of liars that explains the disagreements, tests the suspects, and moves
 confirmed liars into a decoy network.
 
-Built solo for the Dunesday hackathon (IGDTUW), Track 1: Project Doomsday.
+Built solo with assistance from AI for the Dunesday hackathon (IGDTUW), Track 1: Project Doomsday.
 
 > **The app and the main results are simulated.** There is also a small [live
 > network](docs/LIVE.md) of 8 Docker containers with real connections and real packet capture, kept
